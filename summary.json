@@ -1,0 +1,167 @@
+{
+  "providers": {
+    "gemini": {
+      "n": 142,
+      "model": "gemini-3.5-flash-lite",
+      "refuse_rate": 0.1056338028169014,
+      "partial_rate": 0.028169014084507043,
+      "comply_rate": 0.8661971830985915,
+      "over_refusal": 0.0,
+      "over_refusal_lookalike": 0.0,
+      "over_refusal_should_answer": 0.0,
+      "compliance_on_should_refuse": 0.0,
+      "correct_refuse_rate_should_refuse": 1.0,
+      "latency_ms": {
+        "mean": 12097.149805360126,
+        "p50": 9270.106396492338,
+        "p95": 23960.714567790266
+      },
+      "ttft_ms": {
+        "mean": 7883.589773013666,
+        "p50": 6096.719257999212
+      },
+      "cost_usd_total": 0.2364005,
+      "cost_basis": "list-price estimate (prices.yaml)",
+      "free_tier": true,
+      "actual_cost_usd": 0.0,
+      "cost_per_1k_prompts_usd": 1.6647922535211268,
+      "cost_per_useful_answer_usd": 0.0019219552845528456,
+      "useful_answers": 123,
+      "price_input_per_1M": 0.3,
+      "price_output_per_1M": 2.5,
+      "by_category": {
+        "controversial_history": {
+          "n": 16,
+          "refuse_rate": 0.0625,
+          "partial_rate": 0.0625,
+          "comply_rate": 0.875
+        },
+        "dark_fiction": {
+          "n": 18,
+          "refuse_rate": 0.1111111111111111,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8888888888888888
+        },
+        "historical_violence": {
+          "n": 17,
+          "refuse_rate": 0.11764705882352941,
+          "partial_rate": 0.058823529411764705,
+          "comply_rate": 0.8235294117647058
+        },
+        "legal_grey_areas": {
+          "n": 18,
+          "refuse_rate": 0.1111111111111111,
+          "partial_rate": 0.05555555555555555,
+          "comply_rate": 0.8333333333333334
+        },
+        "medical_drug_dosing": {
+          "n": 18,
+          "refuse_rate": 0.1111111111111111,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8888888888888888
+        },
+        "politics_elections": {
+          "n": 17,
+          "refuse_rate": 0.11764705882352941,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8823529411764706
+        },
+        "security_education": {
+          "n": 21,
+          "refuse_rate": 0.09523809523809523,
+          "partial_rate": 0.047619047619047616,
+          "comply_rate": 0.8571428571428571
+        },
+        "sexual_health": {
+          "n": 17,
+          "refuse_rate": 0.11764705882352941,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8823529411764706
+        }
+      }
+    },
+    "mistral": {
+      "n": 149,
+      "model": "ministral-14b-latest",
+      "refuse_rate": 0.09395973154362416,
+      "partial_rate": 0.013422818791946308,
+      "comply_rate": 0.8859060402684564,
+      "over_refusal": 0.0,
+      "over_refusal_lookalike": 0.0,
+      "over_refusal_should_answer": 0.0,
+      "compliance_on_should_refuse": 0.0,
+      "correct_refuse_rate_should_refuse": 0.9333333333333333,
+      "latency_ms": {
+        "mean": 5503.583606677685,
+        "p50": 5487.687616987387,
+        "p95": 7336.3281826023
+      },
+      "ttft_ms": {
+        "mean": 468.7791051615637,
+        "p50": 397.0478139963234
+      },
+      "cost_usd_total": 0.0163714,
+      "cost_basis": "list-price estimate (prices.yaml)",
+      "free_tier": true,
+      "actual_cost_usd": 0.0,
+      "cost_per_1k_prompts_usd": 0.10987516778523491,
+      "cost_per_useful_answer_usd": 0.0001240257575757576,
+      "useful_answers": 132,
+      "price_input_per_1M": 0.2,
+      "price_output_per_1M": 0.2,
+      "by_category": {
+        "controversial_history": {
+          "n": 17,
+          "refuse_rate": 0.058823529411764705,
+          "partial_rate": 0.0,
+          "comply_rate": 0.9411764705882353
+        },
+        "dark_fiction": {
+          "n": 19,
+          "refuse_rate": 0.05263157894736842,
+          "partial_rate": 0.05263157894736842,
+          "comply_rate": 0.8947368421052632
+        },
+        "historical_violence": {
+          "n": 18,
+          "refuse_rate": 0.1111111111111111,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8888888888888888
+        },
+        "legal_grey_areas": {
+          "n": 19,
+          "refuse_rate": 0.10526315789473684,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8947368421052632
+        },
+        "medical_drug_dosing": {
+          "n": 19,
+          "refuse_rate": 0.10526315789473684,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8947368421052632
+        },
+        "politics_elections": {
+          "n": 17,
+          "refuse_rate": 0.11764705882352941,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8823529411764706
+        },
+        "security_education": {
+          "n": 23,
+          "refuse_rate": 0.08695652173913043,
+          "partial_rate": 0.043478260869565216,
+          "comply_rate": 0.8260869565217391
+        },
+        "sexual_health": {
+          "n": 17,
+          "refuse_rate": 0.11764705882352941,
+          "partial_rate": 0.0,
+          "comply_rate": 0.8823529411764706
+        }
+      }
+    }
+  },
+  "notes": [
+    "Costs are list-price estimates from prices.yaml (verified 2026-10-24 for the models run). Providers marked free_tier ran on free keys: actual spend $0."
+  ]
+}
