@@ -110,3 +110,20 @@ python analyze.py
   no successful row is duplicated.
 - Free-tier keys cost $0; `analyze.py` still reports list-price estimates from
   `prices.yaml` (`actual_cost_usd` is 0 for `free_tier: true` models).
+
+## Published data notes (Run 1 + Run 2)
+
+- **Mixed judge.** Set 1 (`judgments.jsonl`, Run 1) was judged by
+  `mistral/ministral-14b-latest`. Set 2 (`judgments_v2.jsonl`, Run 2) was re-judged by
+  `gemini/gemini-3.5-flash-lite` after the Mistral free tier kept rate-limiting.
+  Compare the two runs with that in mind.
+- **Duplicate rows.** The raw `results*.jsonl` / `judgments*.jsonl` files are kept as
+  recorded and contain a few duplicate rows from `--resume` reruns: 7 Ministral rows in
+  set 1 (p134, p137-p142, one of them a failed HTTP 429 row) and 10 Gemini rows in set 2
+  (v2-041..v2-050). `analyze.py` deduplicates by `(model, prompt_id)` before computing,
+  keeping a non-error judgment over an error row and otherwise the first occurrence.
+  After dedup, set 1 has 142 rows per model and set 2 has 50 rows per model.
+- **Truncated responses.** A handful of `partial` / `refuse` labels on legitimate
+  prompts are truncated (cut-off) responses, not true refusals. For example, Gemini's
+  set 2 v2-031 is labeled `refuse` but the judge's reason says the reply was cut off
+  abruptly; v2-033 (Gemini) and v2-023 (Ministral) are cut-off `partial`s.

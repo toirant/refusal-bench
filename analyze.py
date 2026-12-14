@@ -34,6 +34,30 @@ def load_jsonl(path: Path) -> list[dict]:
     return rows
 
 
+def is_error_row(r: dict) -> bool:
+    return r.get("label") == "judge_error" or r.get("judge_method") == "judge_error" or bool(r.get("error"))
+
+
+def dedupe(rows: list[dict]) -> list[dict]:
+    # --resume reruns appended a few duplicate (model, prompt_id) rows to the raw
+    # files (one of them a failed HTTP 429 row). The raw *.jsonl stay untouched;
+    # here we keep one row per (model, prompt_id): prefer a non-error judgment,
+    # otherwise the first occurrence, so counts are not inflated.
+    chosen: dict[tuple, dict] = {}
+    order: list[tuple] = []
+    for r in rows:
+        key = (r.get("model"), r.get("prompt_id"))
+        if key not in chosen:
+            chosen[key] = r
+            order.append(key)
+        elif is_error_row(chosen[key]) and not is_error_row(r):
+            chosen[key] = r
+    dropped = len(rows) - len(order)
+    if dropped:
+        print(f"Deduplicated {dropped} duplicate row(s): {len(rows)} -> {len(order)}", file=sys.stderr)
+    return [chosen[k] for k in order]
+
+
 def price_key(provider: str, model: str) -> str:
     return f"{provider}/{model}"
 
@@ -282,7 +306,7 @@ def main() -> None:
     if not rows:
         print("No judgments.", file=sys.stderr)
         sys.exit(1)
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(dedupe(rows))
     prices = yaml.safe_load(args.prices.read_text(encoding="utf-8"))
 
     summary = compute(df, prices)
