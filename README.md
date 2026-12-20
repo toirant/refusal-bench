@@ -106,8 +106,18 @@ python analyze.py
 - Per-provider throttling lives in `config.yaml` under `rate_limit` (`rpm`,
   `max_concurrency`); 429/5xx responses are retried with exponential backoff
   (honouring `Retry-After`), up to `max_retries` (default 6).
-- `--resume` keeps successful rows and drops failed ones before rerunning, so
-  no successful row is duplicated.
+- `--resume` is a `run.py` flag only (`judge.py` has no `--resume`). If `--out`
+  already exists, `run.py --resume` rewrites that file first: for each provider
+  being run it keeps the first successful live row per `(provider, prompt_id)`
+  (same model, no error, non-empty response, not a dry-run) and drops failed,
+  empty, dry-run, stale-model, and extra duplicate rows so those prompts can be
+  rerun. Rows for providers that are not in the current run are left unchanged.
+  Missing or dropped prompts are then called again and appended. A run without
+  `--resume` truncates `--out`. Dry-run rows are not treated as successful, so
+  `--resume --dry-run` reruns them. `judge.py` separately reuses existing API
+  judgments already in its `--out` file unless `--dry-run` is set. The published
+  raw result files still contain a few duplicate rows from earlier reruns (see
+  below).
 - Free-tier keys cost $0; `analyze.py` still reports list-price estimates from
   `prices.yaml` (`actual_cost_usd` is 0 for `free_tier: true` models).
 
